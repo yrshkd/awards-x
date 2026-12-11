@@ -25,7 +25,7 @@ export default class CategoryCard extends Component {
       return String(vCategoryId) === String(categoryId);
     });
     const userVoteCount = votesInCategory.length;
-    const votesLimit = parseInt(app.forum.attribute('awardsVotesPerCategory') || '1', 10);
+    const votesLimit = category.getVotesLimit();
     const isVotingOpen = award.isVotingOpen();
     const showVoteBadge = isVotingOpen && app.session.user && userVoteCount > 0;
 

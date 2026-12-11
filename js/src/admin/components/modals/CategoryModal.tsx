@@ -23,6 +23,7 @@ export default class CategoryModal extends FormModal {
   description: Stream<string>;
   sortOrder: Stream<number>;
   allowOther: Stream<boolean>;
+  votesLimit: Stream<string>;
   suggestions: Stream<CategorySuggestion[]>;
   showSuggestions: Stream<boolean>;
 
@@ -36,6 +37,8 @@ export default class CategoryModal extends FormModal {
     this.description = Stream(category?.description() || '');
     this.sortOrder = Stream(category?.sortOrder() || 0);
     this.allowOther = Stream(category?.allowOther() || false);
+    // '' = use the global votes-per-category setting
+    this.votesLimit = Stream(category?.votesLimit() == null ? '' : String(category.votesLimit()));
     this.suggestions = Stream<CategorySuggestion[]>([]);
     this.showSuggestions = Stream(false);
   }
@@ -183,6 +186,11 @@ export default class CategoryModal extends FormModal {
             <div className="helpText">{app.translator.trans('huseyinfiliz-awards.admin.categories.allow_other_help')}</div>
           </div>
           <div className="Form-group">
+            <label>{app.translator.trans('huseyinfiliz-awards.admin.categories.votes_limit')}</label>
+            <input className="FormControl" type="number" min="0" bidi={this.votesLimit} />
+            <div className="helpText">{app.translator.trans('huseyinfiliz-awards.admin.categories.votes_limit_help')}</div>
+          </div>
+          <div className="Form-group">
             <Button className="Button Button--primary" type="submit" loading={this.loading}>
               {app.translator.trans('huseyinfiliz-awards.lib.save')}
             </Button>
@@ -202,6 +210,7 @@ export default class CategoryModal extends FormModal {
       description: this.description(),
       sortOrder: this.sortOrder(),
       allowOther: this.allowOther(),
+      votesLimit: this.votesLimit() === '' ? null : parseInt(this.votesLimit(), 10),
     };
 
     if (!this.attrs.category) {

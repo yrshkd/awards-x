@@ -30,8 +30,6 @@ export default class MyVotesView extends Component {
       const vUserId = v.userId() || v.relationshipId('user');
       return !vUserId || String(vUserId) === String(currentUserId);
     });
-    const votesLimit = parseInt(app.forum.attribute('awardsVotesPerCategory') || '1', 10);
-
     const votedCategories: CategoryVoteInfo[] = [];
     const unvoted: Category[] = [];
     let lastVoteTime: Date | null = null;
@@ -68,6 +66,7 @@ export default class MyVotesView extends Component {
 
         if (voteEntries.length > 0) {
           // Can add more if: unlimited (0) OR below limit
+          const votesLimit = category.getVotesLimit();
           const canAddMore = votesLimit === 0 || voteEntries.length < votesLimit;
           votedCategories.push({ category, votes: voteEntries, votesLimit, canAddMore });
         }

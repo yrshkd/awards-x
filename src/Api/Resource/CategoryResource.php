@@ -141,6 +141,12 @@ class CategoryResource extends Resource\AbstractDatabaseResource
             Schema\Boolean::make('allowOther')
                 ->writable()
                 ->property('allow_other'),
+            // null = use the global votes_per_category setting.
+            Schema\Integer::make('votesLimit')
+                ->nullable()
+                ->min(0)
+                ->writable()
+                ->property('votes_limit'),
             Schema\Integer::make('pendingSuggestionsCount')
                 ->visible(fn (Category $model, Context $context) => $context->getActor()->hasPermission('awards.manage'))
                 ->get(fn (Category $model) => $model->pending_suggestions_count ?? $model->pendingSuggestions()->count()),

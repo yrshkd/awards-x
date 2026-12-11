@@ -13,7 +13,7 @@ export default class OtherCard extends Component {
     const category = this.attrs.category as Category;
     const userPendingCount = category.userPendingSuggestionsCount() || 0;
     const userVoteCount = (category.userVoteIds() || []).length;
-    const votesPerCategory = parseInt(app.forum.attribute('awardsVotesPerCategory') || '1', 10);
+    const votesPerCategory = category.getVotesLimit();
     const isUnlimited = votesPerCategory === 0;
     const remainingSlots = isUnlimited ? Infinity : votesPerCategory - userVoteCount - userPendingCount;
     const hasNoRemaining = !isUnlimited && remainingSlots <= 0;

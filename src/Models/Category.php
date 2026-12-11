@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string|null $description
  * @property int         $sort_order
  * @property bool        $allow_other
+ * @property int|null    $votes_limit
  * @property int         $total_votes
  * @property int         $nominee_count
  * @property-read Award|null $award
@@ -35,6 +36,7 @@ class Category extends AbstractModel
         'description',
         'sort_order',
         'allow_other',
+        'votes_limit',
     ];
 
     public function award(): BelongsTo

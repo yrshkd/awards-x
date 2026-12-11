@@ -133,7 +133,7 @@ export default class NomineeCard extends Component {
     }
 
     const categoryId = category.id();
-    const votesLimit = parseInt(app.forum.attribute('awardsVotesPerCategory') || '1', 10);
+    const votesLimit = category.getVotesLimit();
 
     // If user already voted for this nominee, remove the vote
     if (userVote) {

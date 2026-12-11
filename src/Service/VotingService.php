@@ -33,8 +33,8 @@ class VotingService
                 $this->fail('already_voted');
             }
 
-            $this->replaceVoteIfNecessary($category->id, $vote->user_id);
-            $this->assertAvailableSlot($category->id, $vote->user_id);
+            $this->replaceVoteIfNecessary($category, $vote->user_id);
+            $this->assertAvailableSlot($category, $vote->user_id);
             $vote->save();
 
             return $vote;
@@ -50,7 +50,7 @@ class VotingService
                 $this->fail('other_not_allowed');
             }
 
-            $this->assertAvailableSlot($category->id, $suggestion->user_id);
+            $this->assertAvailableSlot($category, $suggestion->user_id);
             $suggestion->status = 'pending';
             $suggestion->merged_to_nominee_id = null;
             $suggestion->save();
@@ -104,8 +104,8 @@ class VotingService
             if ($suggestion->user_id) {
                 $existing = Vote::where('nominee_id', $nominee->id)->where('user_id', $suggestion->user_id)->exists();
                 if (!$existing) {
-                    $this->replaceVoteIfNecessary($category->id, $suggestion->user_id);
-                    $this->assertAvailableSlot($category->id, $suggestion->user_id);
+                    $this->replaceVoteIfNecessary($category, $suggestion->user_id);
+                    $this->assertAvailableSlot($category, $suggestion->user_id);
                     Vote::create([
                         'category_id' => $category->id,
                         'user_id'     => $suggestion->user_id,
@@ -142,16 +142,16 @@ class VotingService
         }
     }
 
-    protected function replaceVoteIfNecessary(int $categoryId, int $userId): void
+    protected function replaceVoteIfNecessary(Category $category, int $userId): void
     {
-        if ($this->limits->isSingleVoteMode()) {
-            Vote::where('category_id', $categoryId)->where('user_id', $userId)->delete();
+        if ($this->limits->isSingleVoteMode($category)) {
+            Vote::where('category_id', $category->id)->where('user_id', $userId)->delete();
         }
     }
 
-    protected function assertAvailableSlot(int $categoryId, int $userId): void
+    protected function assertAvailableSlot(Category $category, int $userId): void
     {
-        if (!$this->limits->canVote($categoryId, $userId)) {
+        if (!$this->limits->canVote($category, $userId)) {
             $this->fail('vote_quota_exhausted');
         }
     }

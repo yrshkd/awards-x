@@ -43,6 +43,8 @@ huseyinfiliz-awards:
       nominees: Nominees
       allow_other: Allow User Suggestions
       allow_other_help: Users can suggest nominees not in the list
+      votes_limit: Votes Per Category (this category)
+      votes_limit_help: "Leave empty to use the global setting. 0 for unlimited, 1 for single vote (replace), >1 for multiple votes."
       delete_confirm: Are you sure you want to delete this category?
       empty: No categories found.
     nominees:

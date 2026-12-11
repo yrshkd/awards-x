@@ -1,3 +1,4 @@
+import app from 'flarum/common/app';
 import Model from 'flarum/common/Model';
 import Award from './Award';
 import Nominee from './Nominee';
@@ -10,6 +11,7 @@ export default class Category extends Model {
   description = Model.attribute<string>('description');
   sortOrder = Model.attribute<number>('sortOrder');
   allowOther = Model.attribute<boolean>('allowOther');
+  votesLimit = Model.attribute<number | null>('votesLimit');
   createdAt = Model.attribute('createdAt', Model.transformDate);
   updatedAt = Model.attribute('updatedAt', Model.transformDate);
 
@@ -22,6 +24,13 @@ export default class Category extends Model {
   voteCount = Model.attribute<number>('voteCount');
   userVoteIds = Model.attribute<number[]>('userVoteIds');
   userPendingSuggestionsCount = Model.attribute<number>('userPendingSuggestionsCount');
+
+  /** Votes allowed in this category: its own limit, else the global setting. 0 = unlimited. */
+  getVotesLimit(): number {
+    const own = this.votesLimit();
+    if (own !== null && own !== undefined) return own;
+    return parseInt(app.forum.attribute('awardsVotesPerCategory') || '1', 10);
+  }
 
   hasUserVoted(): boolean {
     const ids = this.userVoteIds();

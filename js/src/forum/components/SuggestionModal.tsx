@@ -60,7 +60,7 @@ export default class SuggestionModal extends FormModal {
 
   getRemainingSlots(): number {
     const userVoteCount = (this.category.userVoteIds() || []).length;
-    const votesPerCategory = parseInt(app.forum.attribute('awardsVotesPerCategory') || '1', 10);
+    const votesPerCategory = this.category.getVotesLimit();
 
     if (votesPerCategory === 0) return Infinity;
 
@@ -93,7 +93,7 @@ export default class SuggestionModal extends FormModal {
     }
 
     const remainingSlots = this.getRemainingSlots();
-    const isUnlimited = parseInt(app.forum.attribute('awardsVotesPerCategory') || '1', 10) === 0;
+    const isUnlimited = this.category.getVotesLimit() === 0;
     const canSubmit = isUnlimited || remainingSlots > 0;
 
     return (

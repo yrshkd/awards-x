@@ -1,0 +1,6 @@
+# Only the strings this fork adds; the rest comes from flarum-lang/turkish.
+huseyinfiliz-awards:
+  admin:
+    categories:
+      votes_limit: 'Kategori Başına Oy (bu kategori)'
+      votes_limit_help: 'Boş bırakırsan genel ayar geçerli olur. 0 sınırsız, 1 tek oy (değiştirilir), 1''den büyükse çoklu oy.'
